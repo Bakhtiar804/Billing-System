@@ -1,0 +1,108 @@
+*{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    width: 600px;
+    margin: 0px auto;
+}
+
+.first-div{
+    display: flex;
+    justify-content : center;
+    /* align-items: center; */
+    flex-direction: column;
+   line-height: 50px;
+}
+
+h1{
+    margin-bottom: 40px;
+    text-align: center;
+
+}
+
+ol li{
+    font-size: 30px;
+    margin: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.cart-table{
+    width: 600px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 10px;
+}
+
+.cart-header{
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.cart-row{
+    font-size: 25px;
+}
+
+
+
+.cart-items{
+     width: 650px;
+    margin: 0px auto;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 190px;
+}
+#myList{
+    width: 600px;
+    margin: 0px auto;
+     display: flex;
+    justify-content: space-around ;
+   align-items: center;
+ 
+    gap: 100px;
+   
+
+    
+}
+
+#dsip-flex{
+width: 60px;
+    display: flex;
+    justify-content: center;
+    align-items:center ;
+    /* flex-direction: column; */
+}
+
+#myList li{
+    font-size: 25px;
+    font-weight: 600;
+
+}
+
+#items{
+    font-size: 30px;
+}
+
+#prices{
+    font-size: 30px;
+}
+
+#cart-list{
+    padding: 0;
+}
+
+.cart-row{
+    display: flex;
+    justify-content: space-between;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+
+
+
