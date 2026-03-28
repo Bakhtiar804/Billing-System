@@ -1,108 +1,198 @@
-*{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+/* --- THE ONYX & BEIGE LIQUID GLASS THEME --- */
 
-body{
-    width: 600px;
-    margin: 0px auto;
-}
-
-.first-div{
-    display: flex;
-    justify-content : center;
-    /* align-items: center; */
-    flex-direction: column;
-   line-height: 50px;
-}
-
-h1{
-    margin-bottom: 40px;
-    text-align: center;
-
-}
-
-ol li{
-    font-size: 30px;
-    margin: 5px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-
-.cart-table{
-    width: 600px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    row-gap: 10px;
-}
-
-.cart-header{
-    font-size: 30px;
-    font-weight: bold;
-}
-
-.cart-row{
-    font-size: 25px;
-}
-
-
-
-.cart-items{
-     width: 650px;
-    margin: 0px auto;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    gap: 190px;
-}
-#myList{
-    width: 600px;
-    margin: 0px auto;
-     display: flex;
-    justify-content: space-around ;
-   align-items: center;
- 
-    gap: 100px;
-   
-
+:root {
+    /* Luxury Earth Tones */
+    --bg: #121212; /* Deep Charcoal */
+    --bg-gradient: radial-gradient(circle at 50% -20%, #2a2a2a 0%, #0a0a0a 100%);
     
+    /* Luxury Beige Glass */
+    --glass: rgba(245, 245, 220, 0.04); 
+    --glass-hover: rgba(245, 245, 220, 0.08);
+    --glass-border: rgba(245, 245, 220, 0.1);
+    --glass-border-bright: rgba(245, 245, 220, 0.25);
+    
+    /* Typography & Accents */
+    --text-main: #f5f5dc; /* Soft Beige */
+    --text-muted: #8a8a7d;
+    --accent-beige: #d4d4b1;
+    --danger: #ff5f5f;
+    
+    --expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#dsip-flex{
-width: 60px;
-    display: flex;
-    justify-content: center;
-    align-items:center ;
-    /* flex-direction: column; */
-}
-
-#myList li{
-    font-size: 25px;
-    font-weight: 600;
-
-}
-
-#items{
-    font-size: 30px;
-}
-
-#prices{
-    font-size: 30px;
-}
-
-#cart-list{
+* {
+    margin: 0;
     padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
 }
 
-.cart-row{
+body {
+    background-color: var(--bg);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    padding: 60px 20px 20px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    font-weight: 300;
+    color: var(--accent-beige);
+    font-size: clamp(18px, 4vw, 26px);
+    text-shadow: 0 0 20px rgba(212, 212, 177, 0.2);
+}
+
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* --- THE MAIN CONTAINER --- */
+#main-container {
+    background: var(--glass);
+    backdrop-filter: blur(40px) saturate(120%);
+    -webkit-backdrop-filter: blur(40px) saturate(120%);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-border-bright);
+    border-radius: 40px;
+    
     display: flex;
     justify-content: space-between;
-    font-size: 25px;
-    font-weight: 600;
+    gap: 60px;
+    padding: 50px;
+    width: 100%;
+    max-width: 1100px;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.8);
 }
 
+#menu-list-cont, #bill-cont {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
 
+h2 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 15px;
+}
 
+/* --- LIST ITEMS --- */
+ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
 
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 25px;
+    background: rgba(245, 245, 220, 0.02);
+    border: 1px solid transparent;
+    border-radius: 20px;
+    transition: all 0.5s var(--expo);
+}
+
+li:hover {
+    background: var(--glass-hover);
+    border-color: var(--glass-border);
+    transform: scale(1.02);
+}
+
+/* --- THE BEIGE CHROME BUTTON --- */
+.add-but {
+    background: rgba(212, 212, 177, 0.1);
+    color: var(--accent-beige);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.4s var(--expo);
+}
+
+.add-but:hover {
+    background: var(--accent-beige);
+    color: #121212;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(212, 212, 177, 0.3);
+}
+
+.dlt-but {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--glass-border);
+    padding: 6px 15px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dlt-but:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: rgba(255, 95, 95, 0.05);
+}
+
+/* --- TOTAL BAR --- */
+#total-cont {
+    width: 100%;
+    max-width: 1100px;
+    background: var(--glass);
+    backdrop-filter: blur(50px);
+    border: 1px solid var(--glass-border);
+    padding: 40px 60px;
+    border-radius: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#total-cont span:last-child {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 200;
+    /* Liquid Gold/Beige Shimmer */
+    background: linear-gradient(90deg, #8a8a7d, #f5f5dc, #8a8a7d);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: liquidGold 5s linear infinite;
+}
+#total-amount{
+    font-size: 25px;
+}
+
+@keyframes liquidGold {
+    to { background-position: 200% center; }
+}
+
+@media (max-width: 900px) {
+    #main-container { flex-direction: column; padding: 30px; }
+}
