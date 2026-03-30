@@ -29,18 +29,21 @@ function addItem(index) {
             price: menuPrices[index],
             quantity: 1
         });
-        localStorage.setItem('cart', JSON.stringify(cart));
     }
+    localStorage.setItem('cart', JSON.stringify(cart));
     renderCart();
 }
 
 function updateQuantity(index, change) {
     cart[index].quantity += change;
+    
 
     // If quantity hits 0, remove the item
     if (cart[index].quantity <= 0) {
         cart.splice(index, 1);
     }
+    localStorage.setItem('cart',JSON.stringify(cart))
+
     renderCart();
 }
 
@@ -76,5 +79,6 @@ function renderCart() {
 // Keep your original removeItem function if needed for a "Clear All" button
 function removeItem(index) {
     cart.splice(index, 1);
+    localStorage.setItem('cart',JSON.stringify(cart))
     renderCart();
 }
